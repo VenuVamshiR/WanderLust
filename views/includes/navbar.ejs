@@ -1,0 +1,56 @@
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top site-navbar">
+  <div class="container-xl">
+    <a class="navbar-brand site-brand" href="/listings" aria-label="WanderLust Explore">
+      <i class="fa-regular fa-compass" aria-hidden="true"></i>
+      <span>WanderLust</span>
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#siteNavigation"
+      aria-controls="siteNavigation"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="siteNavigation">
+      <div class="navbar-nav site-nav-links">
+        <a class="nav-link" href="/listings">Explore</a>
+        <a class="nav-link" href="/listings/new">Airbnb your home</a>
+      </div>
+
+      <form class="destination-search" action="/listings" method="GET" role="search">
+        <label class="visually-hidden" for="destination-search-input">Search destinations</label>
+        <input
+          id="destination-search-input"
+          class="form-control"
+          type="search"
+          name="search"
+          value="<%= searchQuery %>"
+          placeholder="Search destinations"
+          maxlength="100"
+        >
+        <% if (selectedCategory) { %>
+        <input type="hidden" name="category" value="<%= selectedCategory %>">
+        <% } %>
+        <button class="btn search-submit" type="submit" aria-label="Search listings">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        </button>
+      </form>
+
+      <div class="navbar-nav account-links">
+        <% if (!currUser) { %>
+        <a class="nav-link" href="/signup">Sign Up</a>
+        <a class="nav-link" href="/login">Log In</a>
+        <% } else { %>
+        <a class="nav-link" href="/logout">Log Out</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>
+

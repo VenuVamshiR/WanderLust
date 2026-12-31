@@ -1,0 +1,127 @@
+<% layout("/layouts/boilerplate") %>
+<%
+  const categoryIcons = {
+    "Trending": "fa-fire",
+    "Rooms": "fa-bed",
+    "Iconic Cities": "fa-city",
+    "Mountains": "fa-mountain",
+    "Castles": "fa-chess-rook",
+    "Amazing Pools": "fa-person-swimming",
+    "Camping": "fa-campground",
+    "Farms": "fa-wheat-awn",
+    "Arctic": "fa-snowflake",
+    "Domes": "fa-igloo",
+    "Boats": "fa-sailboat"
+  };
+  const encodedSearch = encodeURIComponent(searchQuery || "");
+%>
+
+<section class="category-strip" aria-label="Listing categories">
+  <div class="category-scroll">
+    <a
+      class="category-link <%= selectedCategory ? '' : 'active' %>"
+      href="/listings<%= searchQuery ? '?search=' + encodedSearch : '' %>"
+      <%= selectedCategory ? '' : 'aria-current="page"' %>
+    >
+      <i class="fa-solid fa-border-all" aria-hidden="true"></i>
+      <span>All</span>
+    </a>
+
+    <% for (const category of listingCategories) { %>
+    <a
+      class="category-link <%= selectedCategory === category ? 'active' : '' %>"
+      href="/listings?category=<%= encodeURIComponent(category) %><%= searchQuery ? '&search=' + encodedSearch : '' %>"
+      <%= selectedCategory === category ? 'aria-current="page"' : '' %>
+    >
+      <i class="fa-solid <%= categoryIcons[category] %>" aria-hidden="true"></i>
+      <span><%= category %></span>
+    </a>
+    <% } %>
+  </div>
+</section>
+
+<div class="explore-toolbar">
+  <div>
+    <h1 class="explore-title">Explore stays</h1>
+    <p class="explore-subtitle">
+      <% if (searchQuery && selectedCategory) { %>
+        Results for “<%= searchQuery %>” in <%= selectedCategory %>
+      <% } else if (searchQuery) { %>
+        Results for “<%= searchQuery %>”
+      <% } else if (selectedCategory) { %>
+        Stays in <%= selectedCategory %>
+      <% } else { %>
+        Find a place that feels like yours.
+      <% } %>
+    </p>
+  </div>
+
+  <% if (searchQuery || selectedCategory) { %>
+  <a class="clear-filters-link" href="/listings">
+    <i class="fa-solid fa-xmark me-1" aria-hidden="true"></i>
+    Clear filters
+  </a>
+  <% } %>
+</div>
+
+<div class="tax-toolbar">
+  <div class="form-check form-switch tax-switch">
+    <input
+      class="form-check-input"
+      type="checkbox"
+      role="switch"
+      id="tax-display-switch"
+      data-tax-rate="<%= estimatedTaxRate %>"
+    >
+    <label class="form-check-label" for="tax-display-switch">
+      Display total after taxes
+    </label>
+    <span class="tax-rate-note">Estimated taxes: <%= Math.round(estimatedTaxRate * 100) %>%</span>
+  </div>
+</div>
+
+<% if (allListings.length === 0) { %>
+<div class="empty-results">
+  <i class="fa-regular fa-face-frown" aria-hidden="true"></i>
+  <h2>No stays found</h2>
+  <p>Try another destination or category.</p>
+  <a href="/listings" class="btn add-btn">Clear filters</a>
+</div>
+<% } else { %>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4 listing-grid">
+  <% for (const listing of allListings) { %>
+  <div class="col">
+    <a href="/listings/<%= listing._id %>" class="listing-link listing-card-link">
+      <article class="card listing-card h-100">
+        <div class="listing-image-wrap">
+          <img
+            src="<%= listing.image && listing.image.url ? listing.image.url : 'https://images.unsplash.com/photo-1625505826533-5c80aca7d157' %>"
+            class="card-img-top"
+            alt="<%= listing.title %>"
+            loading="lazy"
+          >
+          <span class="listing-category-badge"><%= listing.category || 'Trending' %></span>
+        </div>
+
+        <div class="card-body listing-card-body">
+          <h2 class="listing-card-title"><%= listing.title %></h2>
+          <p class="listing-location">
+            <%= [listing.location, listing.country].filter(Boolean).join(', ') %>
+          </p>
+
+          <% if (listing.price != null) { %>
+          <p class="listing-price" data-base-price="<%= Number(listing.price) %>">
+            <span class="price-amount">₹<%= listing.price.toLocaleString("en-IN") %></span>
+            <span class="price-suffix"> / night</span>
+          </p>
+          <% } else { %>
+          <p class="listing-price">Price not available</p>
+          <% } %>
+        </div>
+      </article>
+    </a>
+  </div>
+  <% } %>
+</div>
+<% } %>
+

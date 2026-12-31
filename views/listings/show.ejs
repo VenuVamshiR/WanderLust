@@ -1,0 +1,194 @@
+<% layout("/layouts/boilerplate") %>
+
+<!-- ======================================================
+     LISTING DETAILS
+====================================================== -->
+
+<div class="row mt-3">
+  <div class="col-8 offset-2">
+
+    <h3 class="mb-3"><%= listing.title %></h3>
+
+    <!-- Listing Details Card -->
+    <div class="card listing-card show-card">
+
+      <img src="<%= listing.image && listing.image.url ? listing.image.url : 'https://images.unsplash.com/photo-1625505826533-5c80aca7d157' %>" class="card-img-top show-img" alt="<%= listing.title %>">
+
+      <div class="card-body">
+
+        <p class="card-text">
+
+          <b>Owned by:
+            <i>
+              <%= listing.owner ? listing.owner.username : "Unknown User" %>
+            </i>
+          </b>
+
+          <br>
+
+          <%= listing.description %>
+
+          <br>
+
+          &#8377;<%= listing.price.toLocaleString("en-IN") %> / night
+
+          <br>
+
+          <%= listing.location %>
+
+          <br>
+
+          <%= listing.country %>
+
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- ==================================================
+         LISTING AUTHORIZATION
+    ================================================== -->
+
+    <% if (currUser && listing.owner && listing.owner._id.equals(currUser._id)) { %>
+
+    <div class="mt-3">
+
+      <a href="/listings/<%= listing._id %>/edit" class="btn add-btn">
+        Edit
+      </a>
+
+      <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST" class="d-inline">
+        <button type="submit" class="btn btn-dark">
+          Delete
+        </button>
+      </form>
+
+    </div>
+
+    <% } %>
+
+  </div>
+</div>
+
+
+<!-- ======================================================
+     GUEST REVIEWS
+====================================================== -->
+
+<div class="row mt-5">
+  <div class="col-8 offset-2">
+
+    <h3 class="mb-4">Guest Reviews</h3>
+
+    <div class="row">
+
+      <% for (let review of listing.reviews) { %>
+
+      <div class="col-md-6 col-lg-4 mb-3">
+
+        <div class="card h-100 shadow-sm">
+
+          <div class="card-body">
+
+            <!-- Review Author -->
+            <h5 class="card-title">
+              <%= review.author ? review.author.username : "Unknown User" %>
+            </h5>
+
+            <!-- Review Rating -->
+            <p
+              class="starability-result"
+              data-rating="<%= review.rating %>"
+              role="img"
+              aria-label="Rated <%= review.rating %> out of 5 stars"
+            >
+              Rated <%= review.rating %> out of 5 stars
+            </p>
+
+            <!-- Review Comment -->
+            <p class="card-text">
+              <%= review.comment %>
+            </p>
+
+            <!-- Review Author Authorization -->
+            <% if (currUser && review.author && review.author._id.equals(currUser._id)) { %>
+
+            <form action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE" method="POST">
+              <button type="submit" class="btn btn-sm btn-outline-danger">
+                Delete
+              </button>
+            </form>
+
+            <% } %>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <% } %>
+
+    </div>
+
+
+    <!-- ==================================================
+         LEAVE A REVIEW
+    ================================================== -->
+
+    <% if (currUser) { %>
+
+    <hr class="mt-4">
+
+    <h3 class="mb-4">Leave a Review</h3>
+
+    <form action="/listings/<%= listing._id %>/reviews" method="POST">
+
+      <!-- Rating -->
+      <fieldset class="starability-slot review-rating mb-3" aria-describedby="review-rating-help">
+        <legend class="form-label">Rating</legend>
+
+        <input type="radio" id="review-rating-1" name="review[rating]" value="1" required aria-describedby="review-rating-help">
+        <label for="review-rating-1" title="Terrible">1 star</label>
+
+        <input type="radio" id="review-rating-2" name="review[rating]" value="2">
+        <label for="review-rating-2" title="Not good">2 stars</label>
+
+        <input type="radio" id="review-rating-3" name="review[rating]" value="3">
+        <label for="review-rating-3" title="Average">3 stars</label>
+
+        <input type="radio" id="review-rating-4" name="review[rating]" value="4">
+        <label for="review-rating-4" title="Very good">4 stars</label>
+
+        <input type="radio" id="review-rating-5" name="review[rating]" value="5">
+        <label for="review-rating-5" title="Amazing">5 stars</label>
+
+        <p id="review-rating-help" class="form-text mb-0">Choose a rating from 1 to 5 stars.</p>
+      </fieldset>
+
+      <!-- Comment -->
+      <div class="mb-3">
+
+        <label for="comment" class="form-label">
+          Comments
+        </label>
+
+        <textarea name="review[comment]" id="comment" rows="5" class="form-control" required></textarea>
+
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn btn-dark">
+        Submit Review
+      </button>
+
+    </form>
+
+    <% } %>
+
+  </div>
+</div>
+
+
+<!-- ==================== END OF PAGE ==================== -->

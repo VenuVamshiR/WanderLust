@@ -1,0 +1,19 @@
+/*
+ * Starability Slot rating styles, version 2.4.0.
+ * MIT License; Lunar Logic (https://github.com/LunarLogic/starability)
+ * The versioned package stylesheet supplies the rating visuals and animation.
+ */
+@import url("https://cdn.jsdelivr.net/npm/starability@2.4.0/starability-minified/starability-slot.min.css");
+
+/* Keep the widget aligned with the surrounding Bootstrap review form. */
+.review-rating {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.review-rating legend {
+  float: none;
+  width: auto;
+  margin-bottom: 0.5rem;
+}

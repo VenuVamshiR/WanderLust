@@ -1,0 +1,48 @@
+<!-- ======================================================
+SUCCESS FLASH MESSAGES
+====================================================== -->
+
+<% if (success && success.length > 0) { %>
+
+<% for (let message of success) { %>
+
+<div class="alert alert-success alert-dismissible fade show flash-message" role="alert">
+
+  <i class="fa-solid fa-circle-check me-2"></i>
+
+  <%= message %>
+
+  <!-- Dismiss button -->
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+  </button>
+
+</div>
+
+<% } %>
+
+<% } %>
+
+
+<!-- ======================================================
+ERROR FLASH MESSAGES
+====================================================== -->
+
+<% if (error && error.length > 0) { %>
+
+<% for (let message of error) { %>
+
+<div class="alert alert-danger alert-dismissible fade show flash-message" role="alert">
+
+  <i class="fa-solid fa-circle-exclamation me-2"></i>
+
+  <%= message %>
+
+  <!-- Dismiss button -->
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+  </button>
+
+</div>
+
+<% } %>
+
+<% } %>
